@@ -19,7 +19,7 @@ plugins {
 }
 
 android {
-    namespace = "com.google.samples.apps.nowinandroid.core.datastore.test"
+    namespace = "tech.ivanpopov.samples.apps.nowinandroid.core.datastore.test"
 }
 
 dependencies {

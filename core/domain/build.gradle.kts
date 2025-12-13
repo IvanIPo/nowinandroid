@@ -20,7 +20,7 @@ plugins {
 }
 
 android {
-    namespace = "com.google.samples.apps.nowinandroid.core.domain"
+    namespace = "tech.ivanpopov.samples.apps.nowinandroid.core.domain"
 }
 
 dependencies {

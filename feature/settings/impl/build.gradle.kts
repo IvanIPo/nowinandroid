@@ -21,7 +21,7 @@ plugins {
 }
 
 android {
-    namespace = "com.google.samples.apps.nowinandroid.feature.settings.impl"
+    namespace = "tech.ivanpopov.samples.apps.nowinandroid.feature.settings.impl"
 }
 
 dependencies {

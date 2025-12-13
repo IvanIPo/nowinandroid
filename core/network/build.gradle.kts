@@ -29,7 +29,7 @@ android {
     buildFeatures {
         buildConfig = true
     }
-    namespace = "com.google.samples.apps.nowinandroid.core.network"
+    namespace = "tech.ivanpopov.samples.apps.nowinandroid.core.network"
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 

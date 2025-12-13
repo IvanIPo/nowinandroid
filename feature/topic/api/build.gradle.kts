@@ -21,5 +21,5 @@ plugins {
 }
 
 android {
-    namespace = "com.google.samples.apps.nowinandroid.feature.topic.api"
+    namespace = "tech.ivanpopov.samples.apps.nowinandroid.feature.topic.api"
 }

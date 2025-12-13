@@ -19,7 +19,7 @@ plugins {
 }
 
 android {
-    namespace = "com.google.samples.apps.nowinandroid.feature.search.api"
+    namespace = "tech.ivanpopov.samples.apps.nowinandroid.feature.search.api"
 }
 
 dependencies {

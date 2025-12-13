@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import com.google.samples.apps.nowinandroid.configureGraphTasks
+import tech.ivanpopov.samples.apps.nowinandroid.configureGraphTasks
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 

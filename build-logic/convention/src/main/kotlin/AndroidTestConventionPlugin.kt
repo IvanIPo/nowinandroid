@@ -15,8 +15,8 @@
  */
 
 import com.android.build.api.dsl.TestExtension
-import com.google.samples.apps.nowinandroid.configureGradleManagedDevices
-import com.google.samples.apps.nowinandroid.configureKotlinAndroid
+import tech.ivanpopov.samples.apps.nowinandroid.configureGradleManagedDevices
+import tech.ivanpopov.samples.apps.nowinandroid.configureKotlinAndroid
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
