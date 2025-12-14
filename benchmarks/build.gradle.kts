@@ -41,7 +41,7 @@ android {
         buildConfigField(
             "String",
             "APP_FLAVOR_SUFFIX",
-            "\"${flavor.applicationIdSuffix ?: ""}\""
+            ""
         )
     }
 

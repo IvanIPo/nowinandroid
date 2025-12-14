@@ -125,6 +125,7 @@ class NiaAppScreenSizesScreenshotTests {
                             networkMonitor = networkMonitor,
                             userNewsResourceRepository = userNewsResourceRepository,
                             timeZoneMonitor = timeZoneMonitor,
+                            appodealCommands = AppodealCommands({ false }, {})
                         )
                         NiaApp(
                             fakeAppState,
@@ -133,8 +134,8 @@ class NiaAppScreenSizesScreenshotTests {
                                     width.value,
                                     height.value,
                                 ),
-                                windowPosture = Posture(),
-                            ),
+                                windowPosture = Posture()
+                            )
                         )
                     }
                 }

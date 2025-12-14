@@ -17,6 +17,7 @@
 package tech.ivanpopov.samples.apps.nowinandroid
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -33,6 +34,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.metrics.performance.JankStats
 import androidx.tracing.trace
+import com.appodeal.ads.Appodeal
 import tech.ivanpopov.samples.apps.nowinandroid.MainActivityUiState.Loading
 import tech.ivanpopov.samples.apps.nowinandroid.core.analytics.AnalyticsHelper
 import tech.ivanpopov.samples.apps.nowinandroid.core.analytics.LocalAnalyticsHelper
@@ -50,7 +52,13 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import tech.ivanpopov.samples.apps.nowinandroid.ui.AppodealCommands
 import javax.inject.Inject
+
+private const val DEFAULT = "default"
+
+//TODO: this key should bhe moved to the secrets.properties, but I kept it here just for review
+private const val APPODEAL_KEY = "caf325e5d70c23f034bf0d929b874e956dcfc4341f68504a"
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -78,6 +86,15 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+        Appodeal.setTesting(true)
+        Appodeal.initialize(
+            context = this,
+            appKey = APPODEAL_KEY,
+            adTypes = Appodeal.INTERSTITIAL or Appodeal.BANNER,
+            callback = {
+                // Appodeal initialization finished
+            },
+        )
 
         // We keep this as a mutable state, so that we can track changes inside the composition.
         // This allows us to react to dark/light mode changes.
@@ -137,6 +154,10 @@ class MainActivity : ComponentActivity() {
                 networkMonitor = networkMonitor,
                 userNewsResourceRepository = userNewsResourceRepository,
                 timeZoneMonitor = timeZoneMonitor,
+                appodealCommands = AppodealCommands(
+                    showBanner = ::showBanner,
+                    showInterstitial = ::showInterstitial,
+                ),
             )
 
             val currentTimeZone by appState.currentTimeZone.collectAsStateWithLifecycle()
@@ -160,6 +181,16 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         lazyStats.get().isTrackingEnabled = true
     }
+
+    fun showBanner() = Appodeal.show(this@MainActivity, Appodeal.BANNER_BOTTOM, DEFAULT)
+
+    fun showInterstitial() =
+        if (Appodeal.canShow(Appodeal.INTERSTITIAL, DEFAULT)) {
+            Appodeal.show(this@MainActivity, Appodeal.INTERSTITIAL, DEFAULT)
+        } else {
+            Toast.makeText(applicationContext, "Cannot show interstitial", Toast.LENGTH_SHORT)
+                .show()
+        }
 
     override fun onPause() {
         super.onPause()

@@ -164,9 +164,13 @@ internal fun NiaApp(
             TOP_LEVEL_NAV_ITEMS.forEach { (navKey, navItem) ->
                 val hasUnread = unreadNavKeys.contains(navKey)
                 val selected = navKey == appState.navigationState.currentTopLevelKey
+                val appodealCommands = appState.appodealCommands
                 item(
                     selected = selected,
-                    onClick = { navigator.navigate(navKey) },
+                    onClick = {
+                        appodealCommands.showInterstitial()
+                        navigator.navigate(navKey)
+                    },
                     icon = {
                         Icon(
                             imageVector = navItem.unselectedIcon,
@@ -182,7 +186,8 @@ internal fun NiaApp(
                     label = { Text(stringResource(navItem.iconTextId)) },
                     modifier = Modifier
                         .testTag("NiaNavItem")
-                        .then(if (hasUnread) Modifier.notificationDot() else Modifier),
+                        .then(if (hasUnread) Modifier.notificationDot() else Modifier)
+                        .then(if (appodealCommands.showBanner()) Modifier.padding(bottom = 50.dp) else Modifier)
                 )
             }
         },

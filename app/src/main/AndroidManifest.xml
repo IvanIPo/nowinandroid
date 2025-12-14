@@ -36,6 +36,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.Nia.Splash">
         <profileable android:shell="true" tools:targetApi="q" />
 
@@ -57,6 +58,10 @@
                 <data android:host="www.nowinandroid.apps.samples.ivanpopov.tech" />
             </intent-filter>
         </activity>
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-4339151660208709~4788630464"/>
 
         <!-- Disable Firebase analytics by default. This setting is overwritten for the `prod`
         flavor -->

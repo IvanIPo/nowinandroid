@@ -40,7 +40,7 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = NiaBuildType.DEBUG.applicationIdSuffix
+            applicationIdSuffix = ""
         }
         release {
             isMinifyEnabled = providers.gradleProperty("minifyWithR8")
@@ -79,6 +79,7 @@ dependencies {
     implementation(projects.feature.search.api)
     implementation(projects.feature.search.impl)
     implementation(projects.feature.settings.impl)
+    implementation(libs.appodeal.sdk)
 
     implementation(projects.core.common)
     implementation(projects.core.ui)
