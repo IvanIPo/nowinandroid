@@ -44,6 +44,7 @@ fun rememberNiaAppState(
     userNewsResourceRepository: UserNewsResourceRepository,
     timeZoneMonitor: TimeZoneMonitor,
     coroutineScope: CoroutineScope = rememberCoroutineScope(),
+    appodealCommands: AppodealCommands
 ): NiaAppState {
     val navigationState = rememberNavigationState(ForYouNavKey, TOP_LEVEL_NAV_ITEMS.keys)
 
@@ -55,6 +56,7 @@ fun rememberNiaAppState(
         networkMonitor,
         userNewsResourceRepository,
         timeZoneMonitor,
+        appodealCommands
     ) {
         NiaAppState(
             navigationState = navigationState,
@@ -62,6 +64,7 @@ fun rememberNiaAppState(
             networkMonitor = networkMonitor,
             userNewsResourceRepository = userNewsResourceRepository,
             timeZoneMonitor = timeZoneMonitor,
+            appodealCommands = appodealCommands
         )
     }
 }
@@ -73,6 +76,7 @@ class NiaAppState(
     networkMonitor: NetworkMonitor,
     userNewsResourceRepository: UserNewsResourceRepository,
     timeZoneMonitor: TimeZoneMonitor,
+    val appodealCommands: AppodealCommands
 ) {
     val isOffline = networkMonitor.isOnline
         .map(Boolean::not)
@@ -117,3 +121,8 @@ private fun NavigationTrackingSideEffect(navigationState: NavigationState) {
         onDispose {}
     }
 }
+
+data class AppodealCommands(
+    val showBanner: () -> Boolean,
+    val showInterstitial: () -> Unit
+)

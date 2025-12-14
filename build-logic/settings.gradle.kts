@@ -31,6 +31,7 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        maven { url = uri("https://artifactory.appodeal.com/appodeal") }
     }
     versionCatalogs {
         create("libs") {

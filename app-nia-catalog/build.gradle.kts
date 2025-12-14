@@ -69,6 +69,7 @@ dependencies {
 
     implementation(projects.core.designsystem)
     implementation(projects.core.ui)
+    implementation(libs.appodeal.sdk)
 }
 
 dependencyGuard {

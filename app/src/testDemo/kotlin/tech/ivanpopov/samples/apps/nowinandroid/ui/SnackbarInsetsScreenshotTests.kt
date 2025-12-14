@@ -250,6 +250,7 @@ class SnackbarInsetsScreenshotTests {
                                     networkMonitor = networkMonitor,
                                     userNewsResourceRepository = userNewsResourceRepository,
                                     timeZoneMonitor = timeZoneMonitor,
+                                    appodealCommands = AppodealCommands({ false }, {}),
                                 )
                                 NiaApp(
                                     appState = appState,
@@ -262,7 +263,7 @@ class SnackbarInsetsScreenshotTests {
                                             maxHeight.value,
                                         ),
                                         windowPosture = Posture(),
-                                    ),
+                                    )
                                 )
                                 DebugVisibleWindowInsets()
                             }
